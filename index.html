@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KAWKAB MARRAKECH</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" href="photo/iconekacm.jpg" type="image/x-icon">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #210905;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* CINEMATIC BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("photo/kacm-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    animation: cinematicZoom 20s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(25, 3, 0, 0.10),
+        rgba(35, 5, 0, 0.35)  );
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes cinematicZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+/* NAVBAR */
+
+nav {
+    height: 75px;
+    background: rgba(65, 5, 5, 0.90);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 40px;
+    backdrop-filter: blur(8px);
+
+    border-bottom: 1px solid rgba(255, 190, 80, 0.4);
+}
+
+/* LOGO 3D */
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+
+    animation: spinLogo 8s linear infinite,
+               glowLogo 2s ease-in-out infinite alternate;
+}
+
+@keyframes spinLogo {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+@keyframes glowLogo {
+    from {
+        filter: drop-shadow(0 0 3px red);
+    }
+    to {
+        filter: drop-shadow(0 0 15px gold);
+    }
+}
+
+/* MENU */
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    display: block;
+    color: rgb(252, 6, 6);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: 0.3s;
+}
+
+nav ul li a {
+    position: relative;
+    text-decoration: none;
+    display: inline-block;
+    padding: 10px 15px;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: #f27305db;
+    box-shadow: 0 0 10px #a020f0;
+
+    transition: width 0.4s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* CONTENT */
+
+.content {
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+
+    background-image:
+        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+        url("photo/image.kawkab.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+}
+
+@keyframes showContent {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: white;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px red;
+}
+
+p {
+    color: #eeeeee;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.content img {
+    width: 180px;
+    height: auto;
+    display: block;
+    margin: 25px auto;
+    object-fit: contain;
+}
+/* IMAGE BOX */
+
+logo-box {
+    width: 600px;
+    height: 600px;
+
+    background-image:
+        linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+        url("photo/image.kawkab.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 2px solid rgba(255, 190, 80, 0.5);
+    border-radius: 15px;
+
+    margin: 25px auto;
+    overflow: hidden;
+
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.35);
+    transition: 0.4s;
+}
+
+.logo-box:hover {
+    transform: scale(1.02);
+}
+
+@media (max-width: 600px) {
+    .logo-box {
+        width: 95%;
+        height: 280px;
+    }
+}
+
+.logo-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px gold;
+}
+
+.logo-box img {
+    width: 300px;
+    height: 350px;
+    object-fit: contain;
+}
+
+/* SOCIAL LINKS */
+
+.links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.links a {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    background: #8b0000;
+
+    font-size: 25px;
+    text-decoration: none;
+    border-radius: 50%;
+
+    transition: 0.4s;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.4);
+}
+
+.links a:hover {
+    background: #d4a017;
+    transform: translateY(-7px) scale(1.1);
+    box-shadow: 0 0 20px gold;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        height: auto;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li {
+        margin: 5px;
+    }
+
+    .content {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .logo-box {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    body::before {
+        background-position: 30% center;
+    }
+}
+
+/* VIDEO RIGHT SIDE */
+
+.video-left {
+    position: absolute;
+    right: 10%;
+    top: 100%;
+    transform: translateY(50%);
+
+    width: 350px;
+    max-width: 35%;
+    z-index: 2;
+}
+
+.video-left video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+
+    border-radius: 15px;
+
+    filter: drop-shadow(0 0 15px gold);
+    animation: videoGlow 3s infinite alternate;
+}
+@media (max-width: 768px) {
+    .video-left { 
+        position: relative;
+        width: 100%;
+        right: auto;
+        top: auto;
+        transform: none;
+        margin: 20px auto;
+        text-align: center;
+        }
+        .video-left video {
+            width: 80%;
+            max-width: 250px;
+            height: auto;
+            }
+}
+button {
+    background: #c9a227;
+    color: black;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="photo/icon 3D 3.png" alt="KACM Logo">
+        </a>
+    </div>
+
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="News.html">News</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="sing in.html">sing</a></li>
+    </ul>
+
+<!-- KACM VIDEO LEFT -->
+
+<div class="video-left">
+    <video autoplay muted loop playsinline>
+        <source src="photo/icon gif.mp4" type="video/mp4">
+    </video>
+</div>
+
+</nav>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+    <h1>Bienvenue</h1>
+
+    <p>KAWKAB MARRAKECH</p>
+
+    <!-- LOGO -->
+
+    <div class="logo-box">
+        <img src="photo/image.kawkab.png" alt="Logo Kawkab">
+    </div>
+
+    <!-- SOCIAL LINKS -->
+
+    <div class="links">
+
+        <a href="Contact.html" title="Contact">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+
+        <a href="https://www.facebook.com/" target="_blank" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="mailto:marouanelachhab@gmail.com" title="Email">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+
+    </div>
+    <button onclick="document.getElementById('son').play()">
+    🔊 Play Welcome
+</button>
+
+<audio id="son" src="audio/welcom.mp3.mp3" type="audio/mpeg">
+    <p>Votre navigateur ne lit pas cet audio.</p>
+</audio>
+   
+</body>
+</html>

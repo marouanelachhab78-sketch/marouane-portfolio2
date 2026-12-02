@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact</title>
+
+    <link rel="icon" type="image/png" href="photo/">
+
+   
+<style>
+
+/* 1. Page background */
+body {
+    background-color: #050807;
+
+    /* Page layout */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+/* 2. Images */
+img {
+    width: 300px;
+    height: auto;
+    margin: 20px auto;
+}
+
+/* 3. Main title */
+h1 {
+    font-size: 55px;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* 4. Title green color */
+h1 span {
+    color: #00e676;
+}
+
+/* 5. Subtitle */
+.subtitle {
+    color: #aaa;
+    margin-bottom: 55px;
+    letter-spacing: 3px;
+}
+
+/* 6. QR card */
+.qr-card {
+    position: relative;
+    background-color: #101a17;
+    padding: 10px;
+    border-radius: 25px;
+    box-shadow: 0 0 25px #00e67655;
+    animation: float 3s infinite;
+    transition: 0.4s;
+}
+
+/* 7. Green border */
+.qr-card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 27px;
+    border: 2px solid #00e676;
+    box-shadow: 0 0 20px #00e676;
+    animation: glow 2s infinite alternate;
+}
+
+/* 8. White card content */
+.qr-content {
+    background-color: white;
+    color: #111;
+    padding: 30px 25px;
+    border-radius: 18px;
+    text-align: center;
+    width: 320px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 9. Card title */
+.qr-content h2 {
+    margin-bottom: 8px;
+}
+
+/* 10. Card paragraph */
+.qr-content p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* 11. QR image */
+.qr-content img {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    transition: 0.4s;
+}
+
+/* 12. Image hover effect */
+.qr-content img:hover {
+    transform: scale(1.08);
+}
+
+/* 13. Card description */
+.qr-content .description {
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* 14. WhatsApp button */
+.whatsapp {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 16px 30px;
+    background-color: #00c96b;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: bold;
+    box-shadow: 0 0 20px #00e67688;
+    transition: 0.4s;
+}
+
+/* 15. WhatsApp hover effect */
+.whatsapp:hover {
+    transform: scale(1.07);
+    background-color: #00e676;
+    box-shadow: 0 0 35px #00e676;
+}
+
+/* 16. Social media */
+.social {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.social p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.social a {
+    display: inline-block;
+    color: #00e676;
+    border: 1px solid #00e676;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Social hover effect */
+.social a:hover {
+    background-color: #00e676;
+    color: rgb(4, 0, 255);
+    transform: translateY(-5px);
+}
+
+/* 17. Back button */
+.back {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 13px 30px;
+    background-color: #00c96b;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 0 15px #00e67688;
+    transition: 0.4s;
+}
+
+/* Back button hover effect */
+.back:hover {
+    background-color: #00e676;
+    color: #050807;
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #00e676;
+}
+
+/* 18. Floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* 19. Glow animation */
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px #00e676;
+    }
+
+    to {
+        box-shadow: 0 0 35px #00e676;
+    }
+}
+
+/* 20. Mobile design */
+@media (max-width: 400px) {
+    h1 {
+        font-size: 40px;
+    }
+
+    .qr-content {
+        width: 280px;
+        padding: 25px 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <h1>Con<span>tact</span></h1>
+
+    <p class="subtitle">Restons en contact !</p>
+
+    <div class="qr-card">
+
+        <div class="qr-content">
+
+            <h2>Marouane</h2>
+
+            <p>Compte professionnel WhatsApp</p>
+
+            <img src="photo/shared_qr_code.png"
+                 alt="WhatsApp QR Code">
+
+            <p class="description">
+                Scannez ce code pour démarrer
+                une discussion WhatsApp avec Marouane.
+            </p>
+
+        </div>
+
+    </div>
+
+    <a class="whatsapp"
+       href="https://wa.me/212718416768"
+       target="_blank">
+        WhatsApp ✦
+    </a>
+
+    <div class="social">
+
+        <p>Ou retrouvez-moi sur :</p>
+
+        <a href="#">Facebook</a>
+
+        <a href="https://www.instagram.com/marouane_x9/"
+           target="_blank">
+            Instagram
+        </a>
+
+        <a href="mailto:marouanelachhab@gmail.com">
+            Gmail
+        </a>
+
+    </div>
+
+    <a href="index.html" class="back">
+        <span>⬅️</span> Accueil
+    </a>
+
+</body>
+</html>
